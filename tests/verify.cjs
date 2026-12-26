@@ -6,6 +6,16 @@ const data=vm.runInNewContext(files.map(f=>fs.readFileSync(path.resolve(__dirnam
  '\n;({lessons,chapters,deepDives,templates,tests,labs,work})');
 const {lessons,chapters,deepDives,templates,tests,labs,work}=data;
 const expected=[8,6,3,4,5,7,5,5,8,2],refs=new Set(lessons.map(l=>l.id));
+const {warmups,rankingStep,cScenes}=vm.runInNewContext(['data/warmups.js','assets/primer.js'].map(
+ f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8')).join('\n')+'\n;({warmups,rankingStep,cScenes})');
+assert.deepEqual(new Set(Object.keys(warmups)),refs);
+assert.equal(cScenes.length,6);
+for(const item of [...Object.values(warmups),rankingStep,...cScenes]){
+ assert.ok(item.prompt&&item.hint&&item.reason);
+ assert.equal(new Set(item.choices).size,2);
+ assert.ok([0,1].includes(item.correct)&&item.choices[item.correct],item.prompt);
+}
+for(const s of cScenes)assert.ok(s.steps.length>=3&&s.steps.every(row=>row.length===3&&row.every(Boolean)),s.title);
 const checkRef=r=>assert.ok(refs.has(r),'Bad lesson reference '+r);
 for(const [i,n] of expected.entries())for(let j=1;j<=n;j++)checkRef((i+1)+'.'+j);
 assert.equal(lessons.length,53);

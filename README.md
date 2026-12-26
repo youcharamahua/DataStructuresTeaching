@@ -18,6 +18,20 @@
 
 <p align="center"><strong>10 章 53 节　·　339 个术语条目　·　37 组演示　·　68 份 C11 模板　·　242 条课后题解　·　240 道选择判断题</strong></p>
 
+## 第一次学，从一张成绩单开始
+
+1. 打开[零基础第一课](https://youcharamahua.github.io/DataStructuresTeaching/#learn/1.1)，把林的成绩从 80 改到 88，再按成绩排一次名。试着说清楚为什么改分只动一格，排名却要移动整行。
+2. 对照成绩单读「数据项」和「数据元素」，做一道随堂判断。选错时展开「还没懂？看本节例子」再试。答对后点「标为掌握并继续」进入下一节。
+3. 第一次接触代码时，打开 [C 语言入门](https://youcharamahua.github.io/DataStructuresTeaching/#primer)。跟着一条成绩记录读变量、数组、循环、指针、结构体和函数。每步都能看到值怎么变，最后预测换一个输入会怎样。六课使用预设步骤，无需编译器。
+
+每节开头都有一道生活情境或小规模推演，选错时可按提示重试。53 节的试做与 C 入门都不计入正式自测成绩和讲义进度。已读讲义可以自行标记掌握，回首页后从最近阅读处继续。若最近一节已掌握，首页会推荐下一节未掌握的讲义。
+
+<details>
+<summary>查看手机上的第一课与指针示例</summary>
+<p align="center"><img src="docs/first.png" width="300" alt="手机上的改分任务"></p>
+<img src="docs/primer.png" alt="查看空指针与原记录的变化，预测结果">
+</details>
+
 ## 从一个问题开始
 
 | 想弄清的问题 | 边学边试 |
@@ -42,11 +56,11 @@
 
 [![从 A 出发，逐步更新各站的暂定距离](docs/graph.png)](https://youcharamahua.github.io/DataStructuresTeaching/#lab/shortest)
 
-演示支持暂停、回退、拖动进度和放大。方向键切换步骤，空格控制播放。栈和内部排序可以自填 2 到 8 个整数，其余演示可切换预设情形。
+演示支持暂停、回退、拖动进度和放大。方向键切换步骤，空格控制播放。放大后可横向滑动看图，当前步骤、变量和解释会同步更新。走完最后一步可直接回到关联讲义的例子或随堂题。栈和内部排序可以自填 2 到 8 个整数，其余演示可切换预设情形。
 
 ## 先读程序，再拿它做实验
 
-每份模板包含适用条件、实现和带断言的小例子。可以只复制实现，也可以直接下载完整的 `.c` 文件。模板采用 C11，数组下标一般从 0 开始，个别树的顺序编号从 1 开始，页面会单独说明。教材的伪代码、哨兵和指针约定可能与本站不同。
+每份模板包含适用条件、实现和带断言的小例子。打开「从哪一行读？看用例和符号」可以先从 `main` 的输入和断言读起，遇到 `&`、`*`、`->` 等符号，点对应行就能看逐步示例。可以只复制实现，也可以直接下载完整的 `.c` 文件。模板采用 C11，数组下标一般从 0 开始，个别树的顺序编号从 1 开始，页面会单独说明。教材的伪代码、哨兵和指针约定可能与本站不同。
 
 [![深色模式下查看循环队列的判空、判满和绕回](docs/code.png)](https://youcharamahua.github.io/DataStructuresTeaching/#c/queue)
 
@@ -107,6 +121,7 @@ Windows PowerShell 运行 `.\queue.exe`，macOS 或 Linux 运行 `./queue`。启
 | 路径 | 内容 |
 | --- | --- |
 | `data/lessons.js`、`data/glossary.js`、`data/notes.js` | 讲义、术语、例子、条件与推导 |
+| `data/warmups.js`、`assets/primer.js` | 53 节试做、第一课成绩单、C 入门的预设步骤与提示 |
 | `data/quiz.js`、`assets/drill.js` | 自测、抽卷、答题反馈 |
 | `data/work.js`、`assets/traces.js` | 教材练习和部分题目的独立重绘过程 |
 | `data/c.js` | C11 模板及断言 |
@@ -118,8 +133,10 @@ Windows PowerShell 运行 `.\queue.exe`，macOS 或 Linux 运行 `./queue`。启
 
 ```sh
 node tests/verify.cjs
+node tests/tasks.cjs
 python tests/check_c.py
 python tests/check_edges.py
+python tests/check_start.py
 python tests/check_ui.py --full
 ```
 
